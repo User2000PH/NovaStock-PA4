@@ -19,7 +19,7 @@ interface RespuestaLogin {
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly apiUrl = 'http://localhost:3000/api/auth';
+  private readonly apiUrl = 'https://novastock-pa4-backend.onrender.com/api/auth';
 
   constructor(private http: HttpClient) {}
 
