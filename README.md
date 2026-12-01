@@ -1,147 +1,169 @@
-# NovaStock PA4 – Sistema de Gestión de Inventario
+# NovaStock PA4 – Sistema de Gestión de Inventario y Pedidos
 
 ## 1. Descripción del proyecto
 
-NovaStock PA4 es una aplicación web Full Stack desarrollada para gestionar productos, inventario, usuarios y pedidos de una empresa dedicada a la comercialización de artículos tecnológicos.
+NovaStock PA4 es una aplicación web Full Stack desarrollada para administrar productos, inventario, usuarios y pedidos de una empresa o emprendimiento.
 
-El sistema integra dos interfaces web que utilizan un mismo backend y una misma base de datos MongoDB.
+El sistema permite gestionar el inventario, realizar compras, consultar pedidos y controlar el acceso mediante autenticación y roles de usuario.
+
+El proyecto integra dos interfaces independientes que utilizan un mismo backend y una misma base de datos.
 
 ## 2. Tecnologías utilizadas
 
+### Frontend
+- Angular 16.
+- TypeScript.
+- HTML y CSS.
+- React con Next.js.
+- JavaScript.
+
 ### Backend
-- Node.js
-- Express.js
-- MongoDB Atlas
-- Mongoose
-- JSON Web Token (JWT)
-- bcryptjs
-- CORS
-- Helmet
+- Node.js.
+- Express.js.
+- API REST.
+- JSON Web Token (JWT).
+- bcryptjs.
+- Helmet y CORS.
 
-### Frontend administrativo
-- Angular 16
-- TypeScript
-- HTML
-- CSS
-
-### Frontend de clientes
-- React
-- Next.js
-- JavaScript
-- CSS
+### Base de datos
+- MongoDB Atlas.
+- Mongoose.
 
 ### Despliegue
-- GitHub
-- Vercel
-- Render
-- MongoDB Atlas
+- Vercel para las interfaces.
+- Render para el backend.
+- GitHub para el control de versiones.
 
-## 3. Arquitectura del sistema
+## 3. Enlaces del proyecto
 
-El proyecto está dividido en tres aplicaciones principales:
+| Componente | Enlace |
+|---|---|
+| Repositorio GitHub | https://github.com/User2000PH/NovaStock-PA4 |
+| Panel administrativo Angular | https://novastock-angular-ten.vercel.app/login |
+| Panel de clientes Next.js | https://pa4-react-panel-two.vercel.app/login |
+| Backend API | https://novastock-pa4-backend.onrender.com/ |
 
-1. **Backend:** administra las solicitudes, autenticación, permisos y operaciones de la base de datos.
-2. **Angular:** proporciona el panel administrativo para gestionar productos, pedidos e inventario.
-3. **Next.js:** proporciona la interfaz para clientes, permitiendo consultar productos, realizar compras y revisar pedidos.
+## 4. Arquitectura del sistema
 
-Ambos frontend consumen la misma API REST y comparten la misma base de datos.
+NovaStock utiliza una arquitectura Full Stack:
 
-## 4. Estructura del proyecto
+1. Angular 16 proporciona el panel administrativo.
+2. React con Next.js proporciona la interfaz para clientes.
+3. Node.js y Express gestionan las solicitudes mediante una API REST.
+4. MongoDB Atlas almacena usuarios, productos y pedidos.
+5. JWT permite autenticar las sesiones y controlar el acceso.
 
-```text
-NovaStock-PA4/
-│
-├── backend/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js
-│
-├── frontend/
-│   ├── src/
-│   │   └── app/
-│   ├── angular.json
-│   └── package.json
-│
-├── react-panel/
-│   ├── src/
-│   │   ├── app/
-│   │   ├── components/
-│   │   └── context/
-│   ├── package.json
-│   └── next.config.js
-│
-├── .gitignore
-└── README.md
-```
+Ambas interfaces se conectan al mismo backend y trabajan con la misma base de datos.
 
 ## 5. Funcionalidades principales
 
-- Registro e inicio de sesión de usuarios.
+### Gestión de usuarios
+- Registro de clientes.
+- Inicio de sesión.
 - Autenticación mediante JWT.
-- Control de acceso según roles.
-- Registro, consulta, actualización y eliminación de productos.
-- Gestión de inventario y stock.
-- Consulta de productos disponibles.
+- Control de acceso según el rol.
+
+### Gestión de productos
+- Registro de productos.
+- Consulta de productos.
+- Búsqueda de productos.
+- Actualización de información.
+- Eliminación de productos.
+- Control de existencias.
+
+### Gestión de pedidos
 - Registro de compras.
-- Gestión y consulta de pedidos.
+- Consulta de pedidos.
+- Visualización de pedidos desde el panel administrativo.
 - Cancelación de pedidos.
-- Devolución de stock al cancelar una compra.
-- Panel administrativo con estadísticas.
-- Integración entre Angular, Next.js y el backend.
+- Devolución del stock cuando se cancela una compra.
 
-## 6. Roles de usuario
+### Panel administrativo
+- Visualización de estadísticas.
+- Gestión de productos.
+- Consulta de pedidos.
+- Control de usuarios según sus permisos.
 
-El sistema contempla los siguientes roles:
+### Panel de clientes
+- Registro e inicio de sesión.
+- Consulta del catálogo.
+- Realización de compras.
+- Consulta de pedidos propios.
 
-| Rol | Función |
+## 6. Roles y permisos
+
+El sistema utiliza los siguientes roles:
+
+| Rol | Permisos principales |
 |---|---|
-| Administrador | Acceso a la gestión administrativa y estadísticas. |
-| Editor | Gestión de productos según sus permisos. |
-| Consulta | Acceso de consulta según sus permisos. |
-| Cliente | Consulta de productos y gestión de sus pedidos. |
+| Administrador | Acceso administrativo y gestión completa. |
+| Editor | Gestión de productos y operaciones permitidas. |
+| Consulta | Acceso de consulta sin permisos de modificación. |
+| Cliente | Consulta del catálogo y gestión de sus compras. |
 
-## 7. API REST
+## 7. Cuentas de prueba
 
-La API utiliza las siguientes rutas principales:
+Las siguientes cuentas fueron creadas para realizar pruebas del sistema.
 
-| Ruta | Descripción |
-|---|---|
-| `/api/auth` | Autenticación y registro. |
-| `/api/productos` | Gestión de productos. |
-| `/api/pedidos` | Gestión de pedidos. |
-| `/api/dashboard/estadisticas` | Estadísticas administrativas. |
+**Administrador**
 
-El backend utiliza autenticación y autorización para proteger las operaciones correspondientes.
+- Correo: `admin@novastock.com`
+- Contraseña: `NovaAdmin2026!`
+- Rol: `admin`
 
-## 8. Instalación y ejecución local
+**Editor**
+
+- Correo: `editor@novastock.com`
+- Contraseña: `EditorNova2026!`
+- Rol: `editor`
+
+**Usuario de consulta**
+
+- Correo: `consulta@novastock.com`
+- Contraseña: `ConsultaNova2026!`
+- Rol: `consulta`
+
+**Cliente**
+
+- Correo: `clienteprueba@gmail.com`
+- Contraseña: `ClienteNova2026!`
+- Rol: `cliente`
+
+Estas cuentas son exclusivamente para demostración y pruebas académicas. No deben utilizarse como credenciales personales ni para información real.
+
+## 8. Endpoints principales de la API
+
+| Ruta | Método | Función |
+|---|---|---|
+| `/api/auth/registro` | POST | Registrar usuarios. |
+| `/api/auth/login` | POST | Iniciar sesión. |
+| `/api/auth/perfil` | GET | Consultar el perfil autenticado. |
+| `/api/productos` | GET | Consultar productos. |
+| `/api/productos` | POST | Registrar productos. |
+| `/api/pedidos` | GET | Consultar pedidos. |
+| `/api/dashboard/estadisticas` | GET | Consultar estadísticas administrativas. |
+
+Las rutas protegidas requieren autenticación y, según la operación, permisos correspondientes al rol del usuario.
+
+## 9. Configuración para ejecutar localmente
 
 ### Requisitos
-- Node.js y npm.
+- Node.js.
+- npm.
 - MongoDB Atlas o MongoDB local.
+- Angular CLI 16.
 - Git.
-- Visual Studio Code.
 
-### Paso 1. Descargar el proyecto
+### Backend
 
-```bash
-git clone https://github.com/User2000PH/NovaStock-PA4.git
-cd NovaStock-PA4
-```
-
-### Paso 2. Configurar el backend
+Ingresar a la carpeta `backend`:
 
 ```bash
 cd backend
 npm install
 ```
 
-Crear un archivo `.env` tomando como referencia `.env.example`.
-
-Configurar las variables:
+Crear un archivo `.env` con la configuración correspondiente:
 
 ```env
 PORT=3000
@@ -151,115 +173,122 @@ JWT_EXPIRES_IN=1d
 NODE_ENV=development
 ```
 
-No compartir ni subir el archivo `.env` a GitHub.
-
-Iniciar el backend:
+Iniciar el servidor:
 
 ```bash
 npm run dev
 ```
 
-Backend local:
+### Angular
 
-`http://localhost:3000`
-
-### Paso 3. Ejecutar Angular
-
-Abrir otra terminal:
+Ingresar a la carpeta `frontend`:
 
 ```bash
 cd frontend
 npm install
-npm start
+ng serve
 ```
 
-Angular estará disponible en:
+Abrir:
 
-`http://localhost:4200`
+http://localhost:4200
 
-### Paso 4. Ejecutar Next.js
+### React con Next.js
 
-Abrir otra terminal:
+Ingresar a la carpeta `react-panel`:
 
 ```bash
 cd react-panel
 npm install
 ```
 
-Configurar la variable de entorno local:
+Configurar la variable de entorno de la API según el entorno de ejecución:
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:3000/api
 ```
 
-Iniciar Next.js:
+Iniciar:
 
 ```bash
-npm run dev -- -p 3001
+npm run dev
 ```
 
-Next.js estará disponible en:
+Abrir:
 
-`http://localhost:3001`
+http://localhost:3001
 
-## 9. Despliegue en la nube
+## 10. Variables de entorno y seguridad
 
-El proyecto se encuentra publicado en los siguientes servicios:
+El proyecto utiliza variables de entorno para proteger la configuración del backend.
 
-### Backend – Render
+- `MONGODB_URI`: conexión a MongoDB.
+- `JWT_SECRET`: clave privada para firmar los tokens.
+- `JWT_EXPIRES_IN`: tiempo de expiración del token.
+- `PORT`: puerto del servidor.
+- `NODE_ENV`: entorno de ejecución.
 
-https://novastock-pa4-backend.onrender.com/
-
-### Panel administrativo – Angular
-
-https://novastock-angular-ten.vercel.app/login
-
-### Panel de clientes – Next.js
-
-https://pa4-react-panel-two.vercel.app/login
-
-### Base de datos
-
-MongoDB Atlas.
-
-Los frontend utilizan el backend publicado en Render para compartir la información del sistema.
-
-## 10. Seguridad
-
-Se implementaron mecanismos de seguridad como:
-
-- Contraseñas cifradas mediante bcryptjs.
-- Autenticación con JWT.
-- Middleware de verificación de tokens.
-- Restricción de acceso mediante roles.
-- Configuración de CORS.
-- Protección mediante Helmet.
-- Variables de entorno para información sensible.
-- Exclusión de archivos `.env` y `node_modules` del repositorio.
+El archivo `.env` no debe subirse al repositorio. Se proporciona `.env.example` como referencia de configuración.
 
 ## 11. Pruebas realizadas
 
-Se realizaron pruebas funcionales de:
+Durante las pruebas funcionales se verificaron los siguientes procesos:
 
-- Registro e inicio de sesión.
-- Validación de roles.
-- Consulta y gestión de productos.
+- Registro e inicio de sesión de usuarios.
+- Acceso según los roles asignados.
+- Consulta de productos.
 - Registro de compras.
-- Descuento de stock.
-- Cancelación de pedidos.
-- Devolución de stock.
+- Disminución del stock después de una compra.
 - Visualización de pedidos en el panel administrativo.
-- Consulta de estadísticas.
-- Comunicación entre Angular, Next.js y el backend publicado.
+- Cancelación de pedidos.
+- Restauración del stock después de cancelar una compra.
+- Consulta de estadísticas administrativas.
+- Comunicación entre Angular, Next.js, el backend y MongoDB.
 
-## 12. Autores
+## 12. Estructura general del proyecto
 
-**Proyecto:** NovaStock PA4  
-**Área:** Desarrollo de aplicaciones web Full Stack  
-**Repositorio:** https://github.com/User2000PH/NovaStock-PA4
+```text
+NovaStock-PA4/
+│
+├── backend/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── config/
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   ├── angular.json
+│   └── package.json
+│
+├── react-panel/
+│   ├── src/
+│   ├── app/
+│   ├── components/
+│   └── package.json
+│
+├── .gitignore
+├── .env.example
+├── CHANGELOG
+└── README.md
+```
 
-## 13. Conclusión
+## 13. Despliegue
 
-NovaStock PA4 integra tecnologías de desarrollo web modernas para ofrecer una solución de gestión de inventario y pedidos. La aplicación permite administrar productos, usuarios y compras mediante dos interfaces conectadas a un backend centralizado y una base de datos compartida.
+El proyecto se encuentra desplegado utilizando los siguientes servicios:
 
-El proyecto se encuentra desplegado en servicios en la nube y permite acceder a sus interfaces desde Internet.
+- Render: servidor backend y API REST.
+- Vercel: panel administrativo Angular.
+- Vercel: panel de clientes Next.js.
+- MongoDB Atlas: almacenamiento de información.
+
+## 14. Conclusión
+
+NovaStock PA4 integra herramientas de desarrollo web Full Stack para construir un sistema de gestión de inventario y pedidos.
+
+La aplicación permite administrar productos, usuarios y compras, implementar autenticación y permisos por roles, y conectar dos interfaces independientes a un mismo backend y base de datos.
+
+El proyecto demuestra la integración de tecnologías frontend, backend y almacenamiento de datos en una aplicación web desplegada en la nube.
