@@ -11,7 +11,7 @@ export interface PedidoAdmin {
 }
 @Injectable({ providedIn: 'root' })
 export class PedidoService {
-  private api = 'http://localhost:3000/api/pedidos';
+  private api = 'https://novastock-pa4-backend.onrender.com/api/pedidos';
   constructor(private http: HttpClient) {}
   listar(): Observable<PedidoAdmin[]> { return this.http.get<PedidoAdmin[]>(this.api); }
   cambiarEstado(id: string, estado: string): Observable<{ mensaje: string }> {
