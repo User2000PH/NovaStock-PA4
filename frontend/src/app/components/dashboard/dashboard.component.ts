@@ -26,7 +26,10 @@ export class DashboardComponent implements OnInit {
     });
     this.dashboardService.obtenerEstadisticas().subscribe({
       next: respuesta => this.estadisticas = respuesta.estadisticas,
-      error: () => this.errorEstadisticas = 'Las estadísticas PA4 requieren una cuenta con rol administrador.'
+      error: (err) => {
+  console.log('ERROR DEL DASHBOARD:', err);
+  this.errorEstadisticas = err.error?.mensaje || 'Error al cargar estadísticas. Revisa la consola.';
+}
     });
   }
 

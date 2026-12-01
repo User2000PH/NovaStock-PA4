@@ -13,7 +13,7 @@ export interface EstadisticasPA4 {
 }
 @Injectable({ providedIn: 'root' })
 export class DashboardService {
-  private readonly apiUrl = 'http://localhost:3000/api/dashboard/estadisticas';
+  private readonly apiUrl = 'https://novastock-pa4-backend.onrender.com/api/dashboard/estadisticas';
   constructor(private http: HttpClient) {}
   obtenerEstadisticas(): Observable<{ mensaje: string; estadisticas: EstadisticasPA4 }> {
     return this.http.get<{ mensaje: string; estadisticas: EstadisticasPA4 }>(this.apiUrl);
