@@ -1,0 +1,113 @@
+
+<div class="page-heading">
+  <div>
+    <span class="section-tag">OPERACIONES</span>
+    <h2>Gestión de pedidos</h2>
+    <p>Consulta, busca y administra todas las compras.</p>
+  </div>
+</div>
+
+<p class="error" *ngIf="error">{{ error }}</p>
+<p class="success" *ngIf="mensaje">{{ mensaje }}</p>
+
+<!-- Buscador y filtros -->
+<div class="panel order-filters" *ngIf="!cargando">
+
+  <div class="search-box">
+    <label>Buscar pedidos</label>
+    <input
+      type="text"
+      [(ngModel)]="busqueda"
+      placeholder="Buscar por ID, cliente, correo o producto..."
+    />
+  </div>
+
+  <div class="filter-box">
+    <label>Filtrar por estado</label>
+    <select [(ngModel)]="filtroEstado">
+      <option value="todos">Todos los estados</option>
+      <option value="pendiente">Pendiente</option>
+      <option value="confirmado">Confirmado</option>
+      <option value="enviado">Enviado</option>
+      <option value="entregado">Entregado</option>
+      <option value="cancelado">Cancelado</option>
+    </select>
+  </div>
+
+  <div class="results-count">
+    Mostrando {{ pedidosFiltrados.length }} de {{ pedidos.length }} pedidos
+  </div>
+
+  <button
+    type="button"
+    class="clear-button"
+    (click)="busqueda = ''; filtroEstado = 'todos'">
+    Limpiar filtros
+  </button>
+
+</div>
+
+<div class="panel" *ngIf="cargando">
+  Cargando pedidos...
+</div>
+
+<div class="panel" *ngIf="!cargando && pedidos.length === 0">
+  Todavía no hay pedidos registrados.
+</div>
+
+<div class="panel empty-results"
+     *ngIf="!cargando && pedidos.length > 0 && pedidosFiltrados.length === 0">
+  No se encontraron pedidos con esos criterios.
+</div>
+
+<section
+  class="panel order-admin"
+  *ngFor="let p of pedidosFiltrados">
+
+  <div class="order-title">
+    <div>
+      <strong>Pedido #{{ p._id.slice(-7).toUpperCase() }}</strong>
+      <small>
+        {{ p.cliente?.nombre || 'Cliente' }} ·
+        {{ p.cliente?.email || '' }}
+      </small>
+    </div>
+
+    <span class="stock-badge">{{ p.estado }}</span>
+  </div>
+
+  <p class="order-date">
+    {{ p.createdAt | date:'medium' }}
+  </p>
+
+  <div *ngFor="let item of p.productos" class="order-item">
+    {{ item.nombre }} × {{ item.cantidad }}
+    <strong>
+      {{ item.subtotal | currency:'PEN':'S/ ':'1.2-2' }}
+    </strong>
+  </div>
+
+  <div class="order-total">
+    Total:
+    {{ p.total | currency:'PEN':'S/ ':'1.2-2' }}
+  </div>
+
+  <div class="order-actions">
+    <label>Actualizar estado</label>
+
+    <select #estado [value]="p.estado">
+      <option value="pendiente">Pendiente</option>
+      <option value="confirmado">Confirmado</option>
+      <option value="enviado">Enviado</option>
+      <option value="entregado">Entregado</option>
+      <option value="cancelado">Cancelado</option>
+    </select>
+
+    <button
+      class="primary-button"
+      (click)="cambiarEstado(p, estado.value)">
+      Guardar estado
+    </button>
+  </div>
+
+</section>
