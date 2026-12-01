@@ -7,7 +7,7 @@ import { Producto, RespuestaProducto } from '../models/producto';
   providedIn: 'root'
 })
 export class ProductoService {
-  private readonly apiUrl = 'http://localhost:3000/api/productos';
+  private readonly apiUrl = 'https://novastock-pa4-backend.onrender.com/api/productos';
 
   constructor(private http: HttpClient) {}
 
