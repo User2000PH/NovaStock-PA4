@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useContext, useEffect, useState } from 'react';
 const AuthContext = createContext(null);
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api';
+const API = 'https://novastock-pa4-backend.onrender.com/api';
 
 export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(null);
